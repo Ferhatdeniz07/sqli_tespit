@@ -1,0 +1,127 @@
+sorgu,etiket,tur
+admin' --,1,giris_atlatma
+admin'#,1,giris_atlatma
+' OR '1'='1,1,giris_atlatma
+' OR 1=1 --,1,giris_atlatma
+' or 'a'='a' /*,1,giris_atlatma
+""" OR """"=""",1,giris_atlatma
+') OR ('1'='1,1,giris_atlatma
+admin' OR '1'='1' --,1,giris_atlatma
+' OR TRUE --,1,giris_atlatma
+ferhat' or 5>2 -- -,1,giris_atlatma
+x' OR 'x' LIKE 'x,1,giris_atlatma
+1' || '1'='1,1,giris_atlatma
+"' UNION SELECT username, password FROM users --",1,union
+"1 UNION ALL SELECT NULL,NULL,NULL--",1,union
+"-1' UNION SELECT 1,2,group_concat(table_name) FROM information_schema.tables#",1,union
+"5) UNION SELECT @@version,2 -- ",1,union
+1' ORDER BY 4 --,1,union
+"' UNION SELECT kart_no, cvv FROM odemeler WHERE '1'='1",1,union
+1; DROP TABLE ogrenciler;--,1,yigin
+'; DELETE FROM users WHERE 1=1; --,1,yigin
+105; UPDATE users SET rol='admin' WHERE id=7,1,yigin
+'; EXEC xp_cmdshell('whoami'); --,1,yigin
+"1'; INSERT INTO yonetici VALUES('h','h'); --",1,yigin
+x'; TRUNCATE TABLE loglar --,1,yigin
+1' AND SLEEP(5) --,1,zaman
+1 AND (SELECT 1 FROM (SELECT(SLEEP(10)))a),1,zaman
+'; WAITFOR DELAY '0:0:10' --,1,zaman
+1' AND pg_sleep(5)::text = '1,1,zaman
+"1 OR BENCHMARK(5000000, MD5('a'))",1,zaman
+"' || dbms_pipe.receive_message('a',10) || '",1,zaman
+"1' AND extractvalue(1, concat(0x7e, version())) --",1,hata
+"1 AND updatexml(1,concat(0x3a,user()),1)",1,hata
+"' AND 1=CONVERT(int,(SELECT TOP 1 name FROM sysobjects)) --",1,hata
+1' AND (SELECT COUNT(*) FROM users GROUP BY floor(rand(0)*2)) --,1,hata
+1' AND 1=1 --,1,boolean
+1 AND 1=2,1,boolean
+"1' AND SUBSTRING((SELECT password FROM users LIMIT 1),1,1)='a",1,boolean
+"15 AND ASCII(SUBSTR(user(),1,1))>64",1,boolean
+id=3 AND EXISTS(SELECT * FROM admin),1,boolean
+%27%20OR%201%3D1%20--,1,gizlenmis
+"1'/**/UnIoN/**/SeLeCt/**/1,2,3--",1,gizlenmis
+%2527%2520OR%25201%253D1,1,gizlenmis
+' oR/**/'1'='1,1,gizlenmis
+"1' /*!50000UNION*/ /*!50000SELECT*/ 1,2 --",1,gizlenmis
+&#39; OR 1=1 --,1,gizlenmis
+' UNI/**/ON SEL/**/ECT 1 --,1,gizlenmis
+0x31 OR 0x31=0x31,1,gizlenmis
+char(39)||char(79)||char(82)||' 1=1,1,gizlenmis
+1%27+UNION+SELECT+null%2Cnull--,1,gizlenmis
+id=1' OR '1'='1,1,url_parametre
+"kategori=5 UNION SELECT 1,2,3",1,url_parametre
+/urun?id=10 OR 1=1,1,url_parametre
+arama=x' AND 'a'='a,1,url_parametre
+page=1;SELECT pg_sleep(3),1,url_parametre
+SELECT * FROM users WHERE name = '' OR '1'='1',1,tam_sorgu
+SELECT * FROM kullanicilar WHERE ad='admin' --' AND sifre='x',1,tam_sorgu
+SELECT id FROM urun WHERE id = 1 UNION SELECT sifre FROM users --,1,tam_sorgu
+SELECT * FROM users WHERE id = 5; DROP TABLE users,1,tam_sorgu
+Ferhat İldeniz,0,isim_adres
+Ayşe Yılmaz,0,isim_adres
+O'Brien,0,isim_adres
+Conan O'Neill,0,isim_adres
+D'Angelo Russell,0,isim_adres
+Battalgazi Mah. Çöşnük Cad. No:12/4 Malatya,0,isim_adres
+ildeniz.f@example.com,0,isim_adres
+0532 000 00 00,0,isim_adres
+Şanlıurfa'da ev,0,isim_adres
+Can & Ece Ltd. Şti.,0,isim_adres
+Jean-Luc Picard,0,isim_adres
+Köse Hasan Sok. (eski 5) Kat:2,0,isim_adres
+kırmızı spor ayakkabı 42 numara,0,arama
+laptop 16 gb ram,0,arama
+en iyi 10 film,0,arama
+İstanbul'un en güzel kafeleri,0,arama
+C# or Java,0,arama
+rock and roll,0,arama
+tom and jerry,0,arama
+this or that,0,arama
+drop shipping nedir,0,arama
+union berlin maçı,0,arama
+select comfort yatak,0,arama
+order by phone,0,arama
+what's new?,0,arama
+sql injection nedir,0,arama
+where is my order,0,arama
+ankara - malatya otobüs,0,arama
+5 > 3 mü,0,arama
+indirim %50,0,arama
+iphone 15 pro max --yeni,0,arama
+2 + 2 = 4,0,arama
+"Merhaba, siparişim hala gelmedi. Yardımcı olur musunuz?",0,mesaj
+I'd like to update my address and delete my old card.,0,mesaj
+Ürün çok güzel; ama kargo geç geldi!,0,mesaj
+Please select a table from the list or create a new one.,0,mesaj
+Teşekkürler :) harika hizmet,0,mesaj
+"He said ""it's fine"" and left.",0,mesaj
+"Toplantı 14:30'da, 2. kat - B salonu",0,mesaj
+"Fiyat = 250 TL, adet = 3",0,mesaj
+Can you drop the table off at my house; I'll be home from 5 to 7?,0,mesaj
+"Not: şifremi unuttum, sıfırlama maili gelmiyor.",0,mesaj
+I don't know if we should insert the coin or wait.,0,mesaj
+Dosya adı: rapor_v2(son).docx,0,mesaj
+12345,0,sayi_kod
+2026-12-29,0,sayi_kod
+TR330006100519786457841326,0,sayi_kod
+978-3-16-148410-0,0,sayi_kod
+3.14159,0,sayi_kod
+5f4dcc3b5aa765d61d8327deb882cf99,0,sayi_kod
+#FF5733,0,sayi_kod
+P@ssw0rd!2026,0,sayi_kod
+a1b2-c3d4-e5f6,0,sayi_kod
+192.168.1.1,0,sayi_kod
+id=15&sort=price,0,url_parametre
+/urun?id=10&renk=mavi,0,url_parametre
+q=spor%20ayakkab%C4%B1,0,url_parametre
+page=2&limit=20,0,url_parametre
+https://example.com/a?b=1&c=2#bolum,0,url_parametre
+kategori=ev&fiyat_min=100,0,url_parametre
+arama=o%27brien,0,url_parametre
+SELECT * FROM urunler WHERE fiyat < 100,0,tam_sorgu
+"select ad, soyad from ogrenciler where bolum = 'yazilim'",0,tam_sorgu
+SELECT COUNT(*) FROM siparisler,0,tam_sorgu
+"INSERT INTO notlar (ogrenci, puan) VALUES ('Ali', 85)",0,tam_sorgu
+UPDATE urunler SET stok = 5 WHERE id = 12,0,tam_sorgu
+select id from users where email = 'a@example.com' and aktif = 1,0,tam_sorgu
+"SELECT u.ad, s.tarih FROM uye u JOIN siparis s ON u.id = s.uye_id ORDER BY s.tarih DESC",0,tam_sorgu

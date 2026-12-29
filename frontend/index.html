@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Injection Tespiti</title>
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="ust">
+  <canvas id="desen" aria-hidden="true"></canvas>
+  <div class="ust-ic">
+    <a class="marka" href="#girdi"><img src="simge.svg" alt="" width="34" height="34">
+      <span><strong>SQL Injection Tespiti</strong><small>Makine öğrenmesi ile sorgu denetimi</small></span></a>
+    <nav aria-label="Ekranlar">
+      <a href="#girdi">Girdi analizi</a><a href="#sonuc">Analiz sonucu</a>
+      <a href="#modeller">Model performansı</a><a href="#gecmis">Analiz geçmişi</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="ekran-girdi" class="ekran">
+  <h1>Sorguyu yazın, siz yazarken denetlensin</h1>
+  <p class="giris">Bir form alanı değeri, URL parametresi veya tam SQL cümlesi girebilirsiniz. Girdi hiçbir veritabanında çalıştırılmaz.</p>
+  <div class="iki">
+    <div class="kart yazim" id="yazim" data-durum="bos">
+      <label for="sorgu">Denetlenecek girdi</label>
+      <textarea id="sorgu" rows="7" maxlength="5000" spellcheck="false" autocomplete="off" placeholder="Örnek: ' OR 1=1 --"></textarea>
+      <div class="serit" role="status" aria-live="polite">
+        <span class="ikon" id="canli-ikon" aria-hidden="true"></span>
+        <div><b id="canli-baslik">Yazmanızı bekliyor</b><span id="canli-metin">Anlık değerlendirme burada görünür.</span></div>
+        <div class="olcer" aria-hidden="true"><i id="canli-cubuk"></i></div>
+        <output id="canli-oran">–</output>
+      </div>
+      <div class="alt">
+        <span id="sayac" class="soluk">0 / 5000</span>
+        <button class="dugme ikincil" id="temizle" type="button">Alanı boşalt</button>
+        <button class="dugme" id="analiz" type="button" disabled>Tam analizi başlat</button>
+      </div>
+      <p class="hata" id="girdi-hata" role="alert" hidden></p>
+    </div>
+    <aside class="kart">
+      <h2>Hazır örnekler</h2>
+      <p class="soluk">Birine tıklayın; metin alana yazılır ve anlık denetim başlar.</p>
+      <h3>Saldırı</h3><div class="ornekler" id="ornek-saldiri"></div>
+      <h3>Normal</h3><div class="ornekler" id="ornek-normal"></div>
+    </aside>
+  </div>
+</section>
+
+<section id="ekran-sonuc" class="ekran" hidden>
+  <h1>Analiz sonucu</h1>
+  <div id="sonuc-bos" class="kart bos"><p>Henüz bir analiz yapılmadı.</p><a class="dugme" href="#girdi">Girdi ekranına git</a></div>
+  <div id="sonuc-dolu" hidden></div>
+</section>
+
+<section id="ekran-modeller" class="ekran" hidden>
+  <h1>Model performans paneli</h1>
+  <div id="model-icerik"><p class="soluk">Yükleniyor…</p></div>
+</section>
+
+<section id="ekran-gecmis" class="ekran" hidden>
+  <h1>Analiz geçmişi</h1>
+  <div class="kart">
+    <div class="araclar">
+      <label class="ara">Sorgu içinde ara<input type="search" id="g-ara" placeholder="ör. union"></label>
+      <fieldset class="secim"><legend>Sonuç türü</legend>
+        <label><input type="radio" name="sonuc" value="hepsi" checked><span>Hepsi <b id="oz-hepsi"></b></span></label>
+        <label><input type="radio" name="sonuc" value="saldiri"><span>Saldırı <b id="oz-saldiri"></b></span></label>
+        <label><input type="radio" name="sonuc" value="normal"><span>Normal <b id="oz-normal"></b></span></label>
+      </fieldset>
+      <label>Tehlike seviyesi<select id="g-seviye"><option value="">Tümü</option><option>Güvenli</option><option>Düşük</option><option>Orta</option><option>Yüksek</option><option>Kritik</option></select></label>
+      <span class="bosluk"></span>
+      <a class="dugme ikincil" href="/api/gecmis/csv" download>CSV indir</a>
+      <button class="dugme tehlikeli" id="g-temizle" type="button">Geçmişi temizle</button>
+    </div>
+    <div class="tablo-kap"><table id="g-tablo"><thead><tr><th>No</th><th>Zaman</th><th>Sorgu</th><th>Sonuç</th><th>Güven</th><th>Tehlike</th><th><span class="gizli">İşlem</span></th></tr></thead><tbody></tbody></table></div>
+    <p id="g-bos" class="bos-yazi" hidden></p>
+    <div class="sayfalama" id="g-sayfa"></div>
+  </div>
+</section>
+</main>
+
+<dialog id="onay"><form method="dialog"><h2>Geçmiş tamamen silinsin mi?</h2><p id="onay-metin"></p>
+  <div class="alt"><button class="dugme ikincil" value="hayir" autofocus>Vazgeç</button><button class="dugme tehlikeli" value="evet">Tümünü sil</button></div></form></dialog>
+<div id="ipucu" role="tooltip" hidden></div>
+<script src="uygulama.js"></script>
+</body>
+</html>
