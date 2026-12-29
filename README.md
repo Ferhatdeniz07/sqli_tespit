@@ -4,7 +4,7 @@ Bir web uygulamasına gelen girdinin SQL Injection içerip içermediğini tahmin
 
 **Hazırlayan:** Ferhat İldeniz – 02240224135
 
-![Girdi ekranı](docs/ekranlar/03_girdi_tehlike.png)
+![Girdi ekranı](docs/ekranlar/girdi_tehlike.png)
 
 ## Kurulum (Windows)
 
